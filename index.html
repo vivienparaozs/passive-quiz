@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Passive Voice – Online Teszt (50)</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; background: #f6f7fb; color: #111; }
+    header { padding: 18px 16px; background: #111; color: #fff; }
+    header h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    header p { margin: 6px 0 0; opacity: .85; font-size: 13px; }
+    main { max-width: 980px; margin: 0 auto; padding: 16px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0 16px; }
+    button {
+      border: 0; padding: 10px 12px; border-radius: 10px; cursor: pointer;
+      background: #2b59ff; color: #fff; font-weight: 700;
+    }
+    button.secondary { background: #e7e9f3; color: #111; font-weight: 700; }
+    .pill { padding: 8px 10px; background: #fff; border-radius: 999px; box-shadow: 0 1px 2px rgba(0,0,0,.06); font-size: 13px; }
+    .q {
+      background: #fff; border-radius: 14px; padding: 14px; margin: 10px 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .q-top { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; }
+    .q-num { font-weight: 800; font-size: 13px; opacity: .75; }
+    .tag { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: #f0f2ff; color: #2b59ff; font-weight: 800; }
+    .prompt { margin: 8px 0 10px; font-size: 15px; }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+    input[type="text"]{
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #cfd4e6;
+      font-size: 14px; outline: none;
+    }
+    input[type="text"]:focus{ border-color: #2b59ff; box-shadow: 0 0 0 3px rgba(43,89,255,.15); }
+    .feedback { margin-top: 10px; font-size: 13px; }
+    .ok { color: #0a7a2f; font-weight: 800; }
+    .bad { color: #b00020; font-weight: 800; }
+    .correct { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: #fff5f6; border: 1px solid rgba(176,0,32,.25); }
+    .hint { font-size: 12px; opacity: .75; margin-top: 6px; }
+    footer { padding: 18px 16px; text-align: center; font-size: 12px; opacity: .7; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Passive Voice – Online kitölthető teszt (50 mondat)</h1>
+  <p>Ellenőrzés után: zöld = jó, piros = rossz, és megjelenik a helyes megoldás. (Pont + százalék automatikusan.)</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <button id="checkAll">Ellenőrzés (összes)</button>
+    <button class="secondary" id="resetAll">Újrakezdés</button>
+    <span class="pill" id="score">Pontszám: – / 50</span>
+    <span class="pill" id="percent">Százalék: –%</span>
+  </div>
+
+  <div id="quiz"></div>
+</main>
+
+<footer>Passive Voice gyakorló • Egyfájlos HTML</footer>
+
+<script>
+  function norm(s) {
+    return (s ?? "")
+      .trim()
+      .replace(/\s+/g, " ")
+      .replace(/[.?!]+$/g, "")
+      .toLowerCase();
+  }
+
+  const items = [
+    { id: 1,  type: "Állító", prompt: "They clean the classroom every day.", answers: ["The classroom is cleaned every day."]},
+    { id: 2,  type: "Állító", prompt: "She is writing a letter.", answers: ["A letter is being written."]},
+    { id: 3,  type: "Állító", prompt: "The police arrested the suspect.", answers: ["The suspect was arrested."]},
+    { id: 4,  type: "Állító", prompt: "They have repaired the car.", answers: ["The car has been repaired."]},
+    { id: 5,  type: "Állító", prompt: "Someone stole my phone.", answers: ["My phone was stolen."]},
+    { id: 6,  type: "Állító", prompt: "They will organize the party.", answers: ["The party will be organized."]},
+    { id: 7,  type: "Állító", prompt: "The chef is preparing lunch.", answers: ["Lunch is being prepared.", "Lunch is being prepared by the chef."]},
+    { id: 8,  type: "Állító", prompt: "They had finished the work.", answers: ["The work had been finished."]},
+    { id: 9,  type: "Állító", prompt: "She must complete the task.", answers: ["The task must be completed."]},
+    { id: 10, type: "Állító", prompt: "They are going to build a bridge.", answers: ["A bridge is going to be built."]},
+    { id: 11, type: "Állító", prompt: "The company produces smartphones.", answers: ["Smartphones are produced by the company.", "Smartphones are produced."]},
+    { id: 12, type: "Állító", prompt: "Someone has broken the window.", answers: ["The window has been broken."]},
+    { id: 13, type: "Állító", prompt: "They were cleaning the streets.", answers: ["The streets were being cleaned."]},
+    { id: 14, type: "Állító", prompt: "She sent the invitation.", answers: ["The invitation was sent."]},
+    { id: 15, type: "Állító", prompt: "They can solve the problem.", answers: ["The problem can be solved."]},
+    { id: 16, type: "Állító", prompt: "The teacher explained the lesson.", answers: ["The lesson was explained."]},
+    { id: 17, type: "Állító", prompt: "They have to follow the instructions.", answers: ["The instructions have to be followed."]},
+    { id: 18, type: "Állító", prompt: "Someone will deliver the package.", answers: ["The package will be delivered."]},
+    { id: 19, type: "Állító", prompt: "She has written a novel.", answers: ["A novel has been written."]},
+    { id: 20, type: "Állító", prompt: "They used to grow vegetables here.", answers: ["Vegetables used to be grown here."]},
+    { id: 21, type: "Állító", prompt: "The workers are repairing the road.", answers: ["The road is being repaired."]},
+    { id: 22, type: "Állító", prompt: "They built the school in 1998.", answers: ["The school was built in 1998."]},
+    { id: 23, type: "Állító", prompt: "She was reading the report.", answers: ["The report was being read."]},
+    { id: 24, type: "Állító", prompt: "They might cancel the meeting.", answers: ["The meeting might be cancelled.", "The meeting might be canceled."]},
+    { id: 25, type: "Állító", prompt: "Someone had stolen the documents.", answers: ["The documents had been stolen."]},
+    { id: 26, type: "Állító", prompt: "The manager will sign the contract.", answers: ["The contract will be signed.", "The contract will be signed by the manager."]},
+    { id: 27, type: "Állító", prompt: "They are decorating the hall.", answers: ["The hall is being decorated."]},
+    { id: 28, type: "Állító", prompt: "She has finished the project.", answers: ["The project has been finished."]},
+    { id: 29, type: "Állító", prompt: "They completed the task yesterday.", answers: ["The task was completed yesterday."]},
+    { id: 30, type: "Állító", prompt: "Someone is watching the baby.", answers: ["The baby is being watched."]},
+    { id: 31, type: "Állító", prompt: "They had prepared the meal.", answers: ["The meal had been prepared."]},
+    { id: 32, type: "Állító", prompt: "She likes people to admire her paintings.", answers: ["She likes her paintings to be admired."]},
+    { id: 33, type: "Állító", prompt: "They expect the manager to announce the results.", answers: ["They expect the results to be announced by the manager.", "They expect the results to be announced."]},
+    { id: 34, type: "Állító", prompt: "He wants someone to help him.", answers: ["He wants to be helped."]},
+    { id: 35, type: "Állító", prompt: "They were building a new road.", answers: ["A new road was being built."]},
+
+    { id: 36, type: "Kérdő", prompt: "Do they clean the office every day?", answers: ["Is the office cleaned every day?"]},
+    { id: 37, type: "Kérdő", prompt: "Is she writing the report?", answers: ["Is the report being written?"]},
+    { id: 38, type: "Kérdő", prompt: "Did they finish the project?", answers: ["Was the project finished?"]},
+    { id: 39, type: "Kérdő", prompt: "Have they repaired the car?", answers: ["Has the car been repaired?"]},
+    { id: 40, type: "Kérdő", prompt: "Will they organize the event?", answers: ["Will the event be organized?"]},
+    { id: 41, type: "Kérdő", prompt: "Was she reading the letter?", answers: ["Was the letter being read?"]},
+    { id: 42, type: "Kérdő", prompt: "Had they completed the task?", answers: ["Had the task been completed?"]},
+    { id: 43, type: "Kérdő", prompt: "Can they solve the problem?", answers: ["Can the problem be solved?"]},
+    { id: 44, type: "Kérdő", prompt: "Must she finish the report?", answers: ["Must the report be finished?"]},
+    { id: 45, type: "Kérdő", prompt: "Are they going to build a bridge?", answers: ["Is a bridge going to be built?"]},
+    { id: 46, type: "Kérdő", prompt: "Did someone break the window?", answers: ["Was the window broken?"]},
+    { id: 47, type: "Kérdő", prompt: "Has she written the email?", answers: ["Has the email been written?"]},
+    { id: 48, type: "Kérdő", prompt: "Were they painting the house?", answers: ["Was the house being painted?"]},
+    { id: 49, type: "Kérdő", prompt: "Will the manager sign the contract?", answers: ["Will the contract be signed?", "Will the contract be signed by the manager?"]},
+    { id: 50, type: "Kérdő", prompt: "Do people speak English here?", answers: ["Is English spoken here?"]},
+  ];
+
+  function escapeHtml(s) {
+    return (s ?? "").replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    }[m]));
+  }
+
+  function render() {
+    const root = document.getElementById("quiz");
+    root.innerHTML = "";
+
+    for (const it of items) {
+      const card = document.createElement("div");
+      card.className = "q";
+      card.dataset.id = it.id;
+
+      card.innerHTML = `
+        <div class="q-top">
+          <div class="q-num">#${it.id}</div>
+          <div class="tag">${it.type}</div>
+        </div>
+        <div class="prompt"><strong>Alapmondat:</strong> ${escapeHtml(it.prompt)}</div>
+        <div class="row">
+          <input type="text" placeholder="Írd ide a passive megoldást..." />
+          <button class="secondary checkOne" type="button">Ellenőrzés</button>
+        </div>
+        <div class="feedback" aria-live="polite"></div>
+        <div class="hint">A kisbetű–nagybetű nem számít. A végpontozás sem kötelező.</div>
+      `;
+      root.appendChild(card);
+    }
+
+    root.querySelectorAll(".checkOne").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".q");
+        checkCard(card);
+        updateScore();
+      });
+    });
+
+    updateScore();
+  }
+
+  function checkCard(card) {
+    const id = Number(card.dataset.id);
+    const item = items.find(x => x.id === id);
+    const input = card.querySelector("input");
+    const fb = card.querySelector(".feedback");
+
+    const user = norm(input.value);
+    const ok = item.answers.some(a => norm(a) === user);
+
+    if (ok) {
+      fb.innerHTML = `<div class="ok">✅ Helyes!</div>`;
+      card.dataset.correct = "1";
+    } else {
+      fb.innerHTML = `
+        <div class="bad">❌ Nem jó.</div>
+        <div class="correct"><strong>Helyes megoldás:</strong> ${escapeHtml(item.answers[0])}</div>
+      `;
+      card.dataset.correct = "0";
+    }
+  }
+
+  function updateScore() {
+    const cards = [...document.querySelectorAll(".q")];
+    let checked = 0, correct = 0;
+
+    for (const c of cards) {
+      if (c.dataset.correct !== undefined) {
+        checked++;
+        if (c.dataset.correct === "1") correct++;
+      }
+    }
+
+    const total = items.length;
+    const percent = Math.round((correct / total) * 100);
+
+    document.getElementById("score").textContent =
+      `Pontszám: ${correct} / ${total}` + (checked ? ` (ellenőrzött: ${checked})` : "");
+
+    document.getElementById("percent").textContent =
+      `Százalék: ${isNaN(percent) ? "–" : percent + "%"}`;
+  }
+
+  document.getElementById("checkAll").addEventListener("click", () => {
+    document.querySelectorAll(".q").forEach(card => checkCard(card));
+    updateScore();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("resetAll").addEventListener("click", () => {
+    document.querySelectorAll(".q").forEach(card => {
+      card.querySelector("input").value = "";
+      card.querySelector(".feedback").innerHTML = "";
+      delete card.dataset.correct;
+    });
+    updateScore();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  render();
+</script>
+</body>
+</html>
